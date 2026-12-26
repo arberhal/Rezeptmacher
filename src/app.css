@@ -33,3 +33,6 @@ input { width: 100%; font: inherit; color: inherit; background: var(--card); bor
 .list { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
 .list a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 0.5rem; }
 .muted { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 0.4rem 0.25rem; border-bottom: 1px solid var(--line); text-align: right; }
+tbody th { text-align: left; font-weight: normal; }

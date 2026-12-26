@@ -29,10 +29,29 @@
   {#if selected}
     <h1>{selected.title}</h1>
     {#if selected.category}<p class="muted">{selected.category}</p>{/if}
+    {#if selected.info}<p>{selected.info.join(' · ')}</p>{/if}
     <h2>Zutaten</h2>
     <ul>{#each selected.ingredients as item}<li>{item}</li>{/each}</ul>
     <h2>Zubereitung</h2>
     <ol>{#each selected.steps as step}<li>{step}</li>{/each}</ol>
+    {#if selected.nutrition}
+      <h2>Nährwerte</h2>
+      <table>
+        <thead>
+          <tr><td></td>{#each selected.nutrition.columns as column}<th scope="col">{column}</th>{/each}</tr>
+        </thead>
+        <tbody>
+          {#each selected.nutrition.rows as [name, ...values]}
+            <tr><th scope="row">{name}</th>{#each values as value}<td>{value}</td>{/each}</tr>
+          {/each}
+        </tbody>
+      </table>
+      {#if selected.nutrition.note}<p class="muted">{selected.nutrition.note}</p>{/if}
+    {/if}
+    {#if selected.notes}
+      <h2>Hinweise</h2>
+      <ul>{#each selected.notes as note}<li>{note}</li>{/each}</ul>
+    {/if}
   {:else}
     <input type="search" placeholder="Suchen nach Titel, Kategorie, Zutat" aria-label="Suchen" bind:value={query} />
     <ul class="list">
