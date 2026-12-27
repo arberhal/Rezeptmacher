@@ -1,19 +1,17 @@
 # Rezeptmacher
 
-Persönliche Rezept-App mit Svelte. Die Seite zeigt Rezepte nur an, ohne Datenbank.
+Persönliche Rezept-App mit Svelte und shadcn-svelte: https://arberhal.github.io/Rezeptmacher/
 
-Jedes Rezept ist eine Datei in `src/rezepte/`, z. B. `tomatensuppe.json`:
-
-```json
-{ "title": "Tomatensuppe", "category": "Suppe", "ingredients": ["1 kg Tomaten"], "steps": ["Kochen"] }
-```
+Die Rezepte liegen in Supabase (Schema in `supabase/migrations/`). Beim Bauen holt
+`scripts/rezepte-laden.js` sie ab und baut sie fest in die Seite ein. Die Seite läuft
+deshalb auch, wenn das Supabase-Projekt pausiert.
 
 ```sh
 npm install
-npm run dev     # lokal starten
+npm run dev     # Rezepte laden und lokal starten
 npm test        # Tests
-npm run build   # Ausgabe in dist/
+npm run build   # Rezepte laden, Ausgabe in dist/
 ```
 
-Veröffentlichung: Jeder Push auf `main` baut die Seite und lädt sie auf GitHub Pages
-(Settings → Pages → Source: «GitHub Actions»).
+Veröffentlicht wird bei jedem Push auf `main`. Nach einer Änderung in Supabase den
+Workflow «GitHub Pages» von Hand starten.

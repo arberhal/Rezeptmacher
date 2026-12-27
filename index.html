@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="./icon.svg" />
+    <script>
+      const dark = matchMedia('(prefers-color-scheme: dark)')
+      const applyTheme = () => document.documentElement.classList.toggle('dark', dark.matches)
+      applyTheme()
+      dark.addEventListener('change', applyTheme)
+    </script>
     <title>Rezeptmacher</title>
   </head>
   <body>
